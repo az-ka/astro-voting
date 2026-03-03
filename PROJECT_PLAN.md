@@ -1,39 +1,32 @@
-# Project: LivePulse Survey 📊
+# Project: LivePulse Survey 📊 (Phase 2: Authentication & User Dashboard)
 Aplikasi Survey & Polling Real-time menggunakan Astro, Svelte, dan Convex.
 
-## 🎯 Tujuan Utama
-Membangun aplikasi polling di mana hasil voting berubah secara instan (real-time) di layar semua pengguna tanpa perlu memuat ulang halaman (refresh).
+## 🎯 Tujuan Utama (Phase 2)
+Mengintegrasikan sistem autentikasi untuk mengamankan pembuatan survey dan memberikan dashboard pribadi bagi setiap pengguna untuk mengelola survey mereka.
 
-## 🛠️ Tech Stack
-- **Framework:** Astro (untuk struktur halaman & SEO)
-- **UI Library:** Svelte (untuk komponen interaktif & grafik live)
-- **Backend/Database:** Convex (untuk data real-time & fungsi serverless)
-- **Styling:** Tailwind CSS v4 (Modern & High Performance)
+## 🛠️ Tech Stack Expansion
+- **Auth Provider:** Clerk (Login/Register via Google, Github, Email)
+- **Integration:** @clerk/astro + Convex Auth Integration
+- **Frontend:** Svelte 5 + Tailwind CSS v4
 
-## ✨ Fitur Utama
-1. **Admin Panel (Secure):** Membuat survey baru dengan proteksi **Admin Key** (Sandi rahasia dari `.env.local`). [SELESAI]
-2. **Voting Page (Anonymous):** Pengguna bisa memilih opsi tanpa perlu login (User-Friendly). [SELESAI]
-3. **Live Results:** Grafik yang bergerak real-time menggunakan Svelte transition. [SELESAI]
-4. **Anti-Spam Voting (Multi-Layer):**
-   - **Lapis 1:** LocalStorage (Mencegah klik ganda di browser yang sama). [SELESAI]
-   - **Lapis 2:** Fingerprint/ID Check di Convex (Mencegah spam dari device yang sama). [SELESAI]
+## ✨ Fitur Baru
+1. **User Authentication (Clerk):** Pengguna wajib login untuk membuat survey.
+2. **Personal Ownership:** Menghapus "Admin Key". Survey otomatis dimiliki oleh pengguna yang membuatnya.
+3. **User Dashboard:** Halaman khusus untuk melihat daftar survey yang telah dibuat oleh pengguna tersebut.
+4. **Enhanced Security:** Hanya pemilik yang bisa melihat statistik mendalam atau menghapus survey (opsional).
 
-## 🗄️ Rencana Skema Database (Convex)
+## 🗄️ Rencana Perubahan Skema Database (Convex)
 - **Table: `polls`**
   - `question`: string
   - `options`: array of strings
   - `createdAt`: number
-- **Table: `votes`**
-  - `pollId`: id (referensi ke `polls`)
-  - `optionIndex`: number
-  - `identifier`: string (Hash IP/Fingerprint untuk anti-spam)
+  - `authorId`: string (ID unik dari Clerk) [BARU]
+- **Table: `votes`** (Tetap sama)
 
-## 🚀 Roadmap pengerjaan
-- [x] **Step 1:** Setup Schema Database di `convex/schema.ts`.
-- [x] **Step 2:** Buat Fungsi Mutation `createPoll` (dengan validasi Admin Key).
-- [x] **Step 3:** Buat Fungsi Query `getPoll` & Mutation `castVote` (dengan validasi Anti-Spam).
-- [x] **Step 4:** Integrasi Convex Client ke Svelte di Astro.
-- [x] **Step 5:** Bangun UI Dashboard Admin & Halaman Voting.
-
----
-*Proyek ini telah diselesaikan dengan standar produksi menggunakan Astro 5, Svelte 5, dan Tailwind CSS v4.*
+## 🚀 Roadmap Pengerjaan Phase 2
+- [ ] **Step 6:** Setup Clerk Dashboard & Integrasi ke Astro.
+- [ ] **Step 7:** Update Schema Convex untuk mendukung `authorId`.
+- [ ] **Step 8:** Migrasi fungsi `createPoll` untuk menggunakan `ctx.auth` (menghapus `adminKey`).
+- [ ] **Step 9:** Buat Fungsi Query `listMyPolls` untuk menarik data survey milik user.
+- [ ] **Step 10:** Bangun UI Dashboard "My Polls" menggunakan Svelte.
+- [ ] **Step 11:** Tambahkan tombol Login/Logout di Header.
