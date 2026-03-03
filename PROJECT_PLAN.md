@@ -11,12 +11,12 @@ Membangun aplikasi polling di mana hasil voting berubah secara instan (real-time
 - **Styling:** Tailwind CSS v4 (Modern & High Performance)
 
 ## ✨ Fitur Utama
-1. **Admin Panel (Secure):** Membuat survey baru dengan proteksi **Admin Key** (Sandi rahasia dari `.env.local`).
-2. **Voting Page (Anonymous):** Pengguna bisa memilih opsi tanpa perlu login (User-Friendly).
-3. **Live Results:** Grafik yang bergerak real-time menggunakan Svelte transition.
+1. **Admin Panel (Secure):** Membuat survey baru dengan proteksi **Admin Key** (Sandi rahasia dari `.env.local`). [SELESAI]
+2. **Voting Page (Anonymous):** Pengguna bisa memilih opsi tanpa perlu login (User-Friendly). [SELESAI]
+3. **Live Results:** Grafik yang bergerak real-time menggunakan Svelte transition. [SELESAI]
 4. **Anti-Spam Voting (Multi-Layer):**
-   - **Lapis 1:** LocalStorage (Mencegah klik ganda di browser yang sama).
-   - **Lapis 2:** Fingerprint/IP Check di Convex (Mencegah spam dari device yang sama).
+   - **Lapis 1:** LocalStorage (Mencegah klik ganda di browser yang sama). [SELESAI]
+   - **Lapis 2:** Fingerprint/ID Check di Convex (Mencegah spam dari device yang sama). [SELESAI]
 
 ## 🗄️ Rencana Skema Database (Convex)
 - **Table: `polls`**
@@ -29,8 +29,11 @@ Membangun aplikasi polling di mana hasil voting berubah secara instan (real-time
   - `identifier`: string (Hash IP/Fingerprint untuk anti-spam)
 
 ## 🚀 Roadmap pengerjaan
-- [ ] **Step 1:** Setup Schema Database di `convex/schema.ts`.
-- [ ] **Step 2:** Buat Fungsi Mutation `createPoll` (dengan validasi Admin Key).
-- [ ] **Step 3:** Buat Fungsi Query `getPoll` & Mutation `castVote` (dengan validasi Anti-Spam).
-- [ ] **Step 4:** Integrasi Convex Client ke Svelte di Astro.
-- [ ] **Step 5:** Bangun UI Dashboard Admin & Halaman Voting.
+- [x] **Step 1:** Setup Schema Database di `convex/schema.ts`.
+- [x] **Step 2:** Buat Fungsi Mutation `createPoll` (dengan validasi Admin Key).
+- [x] **Step 3:** Buat Fungsi Query `getPoll` & Mutation `castVote` (dengan validasi Anti-Spam).
+- [x] **Step 4:** Integrasi Convex Client ke Svelte di Astro.
+- [x] **Step 5:** Bangun UI Dashboard Admin & Halaman Voting.
+
+---
+*Proyek ini telah diselesaikan dengan standar produksi menggunakan Astro 5, Svelte 5, dan Tailwind CSS v4.*
