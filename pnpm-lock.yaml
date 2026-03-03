@@ -20,6 +20,9 @@ importers:
       convex:
         specifier: ^1.32.0
         version: 1.32.0
+      convex-svelte:
+        specifier: ^0.0.12
+        version: 0.0.12(convex@1.32.0)(svelte@5.53.6)
       svelte:
         specifier: ^5.53.6
         version: 5.53.6
@@ -1110,6 +1113,12 @@ packages:
   common-ancestor-path@1.0.1:
     resolution: {integrity: sha512-L3sHRo1pXXEqX8VU28kfgUY+YGsk09hPqZiZmLacNib6XNTCM8ubYeT7ryXQw8asB1sKgcU5lkB7ONug08aB8w==}
 
+  convex-svelte@0.0.12:
+    resolution: {integrity: sha512-sUZoYp4ZsokyvKlbbg1dWYB7MkAjZn4nNG9DnADEt9L6KTKuhhnEIt6fdLj+3GnVBUGDTssm17+7ppzFc4y7Gg==}
+    peerDependencies:
+      convex: ^1.10.0
+      svelte: ^5.0.0
+
   convex@1.32.0:
     resolution: {integrity: sha512-5FlajdLpW75pdLS+/CgGH5H6yeRuA+ru50AKJEYbJpmyILUS+7fdTvsdTaQ7ZFXMv0gE8mX4S+S3AtJ94k0mfw==}
     engines: {node: '>=18.0.0', npm: '>=7.0.0'}
@@ -1786,6 +1795,11 @@ packages:
     resolution: {integrity: sha512-2oMpl67a3zCH9H79LeMcbDhXW/UmWG/y2zuqnF2jQq5uq9TbM9TVyXvA4+t+ne2IIkBdrLpAaRQAvo7YI/Yyeg==}
     engines: {node: '>=18.0.0', npm: '>=8.0.0'}
     hasBin: true
+
+  runed@0.31.1:
+    resolution: {integrity: sha512-v3czcTnO+EJjiPvD4dwIqfTdHLZ8oH0zJheKqAHh9QMViY7Qb29UlAMRpX7ZtHh7AFqV60KmfxaJ9QMy+L1igQ==}
+    peerDependencies:
+      svelte: ^5.7.0
 
   sax@1.5.0:
     resolution: {integrity: sha512-21IYA3Q5cQf089Z6tgaUTr7lDAyzoTPx5HRtbhsME8Udispad8dC/+sziTNugOEx54ilvatQ9YCzl4KQLPcRHA==}
@@ -2988,6 +3002,13 @@ snapshots:
 
   common-ancestor-path@1.0.1: {}
 
+  convex-svelte@0.0.12(convex@1.32.0)(svelte@5.53.6):
+    dependencies:
+      convex: 1.32.0
+      esm-env: 1.2.2
+      runed: 0.31.1(svelte@5.53.6)
+      svelte: 5.53.6
+
   convex@1.32.0:
     dependencies:
       esbuild: 0.27.0
@@ -3971,6 +3992,11 @@ snapshots:
       '@rollup/rollup-win32-x64-gnu': 4.59.0
       '@rollup/rollup-win32-x64-msvc': 4.59.0
       fsevents: 2.3.3
+
+  runed@0.31.1(svelte@5.53.6):
+    dependencies:
+      esm-env: 1.2.2
+      svelte: 5.53.6
 
   sax@1.5.0: {}
 
