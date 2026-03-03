@@ -9,6 +9,7 @@
   let options = $state(["", ""]); // Minimal 2 pilihan
   let adminKey = $state("");
   let loading = $state(false);
+  let newPollId = $state(""); // State untuk menyimpan ID survey baru
 
   async function handleSubmit(e: SubmitEvent) {
     e.preventDefault();
@@ -20,6 +21,7 @@
     }
 
     loading = true;
+    newPollId = ""; // Reset ID lama jika ada
     const toastId = toast.loading("Sedang menerbitkan survey...");
 
     try {
@@ -29,6 +31,7 @@
         adminKey
       });
 
+      newPollId = pollId; // Simpan ID baru untuk ditampilkan di UI
       toast.success("Survey berhasil diterbitkan! 🎉", { id: toastId });
       
       // Reset form
@@ -38,7 +41,6 @@
       
       console.log("Created Poll ID:", pollId);
     } catch (err: any) {
-      // Membersihkan pesan error teknis dari Convex agar ramah pengguna
       const friendlyError = err.message?.includes("Sandi Admin salah") 
         ? "Sandi Admin salah! Anda tidak diizinkan membuat survey."
         : (err.message || "Gagal membuat survey.");
@@ -58,13 +60,58 @@
       options = options.filter((_, i) => i !== index);
     }
   }
+
+  function copyToClipboard() {
+    const url = `${window.location.origin}/poll/${newPollId}`;
+    navigator.clipboard.writeText(url);
+    toast.success("Tautan berhasil disalin!");
+  }
 </script>
 
 <div class="max-w-2xl mx-auto p-8 bg-white dark:bg-zinc-900 rounded-3xl shadow-2xl border border-zinc-200 dark:border-zinc-800 transition-all">
-  <header class="mb-10">
-    <h2 class="text-4xl font-black tracking-tight text-zinc-900 dark:text-zinc-100">Buat Survey Baru</h2>
-    <p class="text-zinc-500 dark:text-zinc-400 mt-3 text-lg">Isi pertanyaan dan pilihan jawaban untuk memulai polling real-time.</p>
+  <header class="mb-10 text-center sm:text-left">
+    <h2 class="text-4xl font-black tracking-tight text-zinc-900 dark:text-white">Buat Survey Baru</h2>
+    <p class="text-zinc-500 dark:text-zinc-400 mt-3 text-lg">Mulai polling real-time Anda dalam hitungan detik.</p>
   </header>
+
+  {#if newPollId}
+    <div transition:slide={{ duration: 400 }} class="mb-10 p-6 bg-blue-50 dark:bg-blue-900/10 border-2 border-blue-200 dark:border-blue-900/20 rounded-4xl space-y-4">
+      <div class="flex items-center gap-3 text-blue-600 dark:text-blue-400">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <span class="font-black uppercase tracking-widest text-sm">Survey Berhasil Diterbitkan!</span>
+      </div>
+      
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input 
+          readonly 
+          value="{window.location.origin}/poll/{newPollId}" 
+          class="flex-1 bg-white dark:bg-zinc-950 px-4 py-3 rounded-xl border border-blue-100 dark:border-blue-900/30 text-zinc-600 dark:text-zinc-300 text-sm font-medium outline-none shadow-inner"
+        />
+        <div class="flex gap-2">
+          <button 
+            onclick={copyToClipboard}
+            class="flex-1 sm:flex-none px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-500/20 active:scale-95 transition-all text-sm whitespace-nowrap"
+          >
+            Salin Link
+          </button>
+          <a 
+            href="/poll/{newPollId}" 
+            class="p-3 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-600 dark:text-zinc-300 rounded-xl transition-all active:scale-95"
+            title="Buka Survey"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+      
+      <button 
+        onclick={() => newPollId = ""}
+        class="text-xs font-bold text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 uppercase tracking-widest block mx-auto pt-2"
+      >
+        Buat Survey Lain
+      </button>
+    </div>
+  {/if}
 
   <form onsubmit={handleSubmit} class="space-y-8">
     <!-- Pertanyaan -->
