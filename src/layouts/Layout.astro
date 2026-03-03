@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import ToasterWrapper from '../components/ToasterWrapper.svelte';
 ---
 
 <!doctype html>
@@ -10,9 +11,10 @@ import '../styles/global.css';
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>LivePulse - Real-time Survey</title>
 	</head>
-	<body>
+	<body class="bg-zinc-50 dark:bg-black text-zinc-900 dark:text-zinc-100">
+		<ToasterWrapper client:load />
 		<slot />
 	</body>
 </html>

@@ -1,11 +1,30 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import CreatePoll from '../components/CreatePoll.svelte';
 ---
 
 <Layout>
-	<Welcome />
+	<main class="min-h-screen bg-zinc-50 dark:bg-black py-12 px-4">
+		<div class="max-w-4xl mx-auto space-y-12">
+			<!-- Hero Section -->
+			<section class="text-center space-y-4">
+				<h1 class="text-5xl font-black tracking-tighter text-zinc-900 dark:text-white sm:text-6xl">
+					LivePulse <span class="text-blue-600">Survey</span>
+				</h1>
+				<p class="text-lg text-zinc-600 dark:text-zinc-400 max-w-xl mx-auto">
+					Buat polling real-time secara instan. Pantau hasil suara yang masuk secara langsung tanpa refresh.
+				</p>
+			</section>
+
+			<!-- Create Poll Section -->
+			<section>
+				<CreatePoll client:load />
+			</section>
+
+			<!-- Footer info -->
+			<footer class="text-center text-sm text-zinc-400 pt-8 border-t border-zinc-200 dark:border-zinc-800">
+				Built with Astro, Svelte & Convex
+			</footer>
+		</div>
+	</main>
 </Layout>
