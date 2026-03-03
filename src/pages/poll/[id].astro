@@ -1,0 +1,38 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import VotePoll from '../../components/VotePoll.svelte';
+
+// Mengambil ID dari URL parameter
+const { id } = Astro.params;
+
+// Validasi sederhana jika ID tidak ada
+if (!id) {
+  return Astro.redirect('/');
+}
+---
+
+<Layout>
+	<main class="min-h-screen bg-zinc-50 dark:bg-black py-12 px-4 sm:py-20">
+		<div class="max-w-4xl mx-auto">
+			<!-- Link Kembali ke Beranda -->
+			<div class="mb-8 px-4">
+				<a 
+					href="/" 
+					class="inline-flex items-center gap-2 text-sm font-bold text-zinc-400 hover:text-blue-600 transition-colors group"
+				>
+					<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="group-hover:-translate-x-1 transition-transform"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+					Kembali ke Beranda
+				</a>
+			</div>
+
+			<!-- Komponen Voting Svelte -->
+			<VotePoll pollId={id} client:load />
+			
+			<footer class="mt-20 text-center space-y-2 opacity-50">
+				<p class="text-[10px] font-black uppercase tracking-[0.4em] text-zinc-400">
+					Powered by LivePulse Technology
+				</p>
+			</footer>
+		</div>
+	</main>
+</Layout>
